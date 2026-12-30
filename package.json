@@ -1,0 +1,70 @@
+{
+  "name": "ston-checkout",
+  "version": "0.1.0",
+  "description": "NestJS module for non-custodial USDT checkout on TON: invoices priced in USDT, payment with TON or other jettons through a STON.fi swap, settlement tracking in PostgreSQL, and HMAC-signed webhooks",
+  "license": "MIT",
+  "author": "Viktor Lytvynenko",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/StonCheckout.d.ts",
+      "default": "./dist/react/StonCheckout.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint \"src/**/*.ts\" \"src/**/*.tsx\" \"test/**/*.ts\" \"examples/checkout-demo/src/**/*.ts\"",
+    "example:build": "npm --prefix examples/checkout-demo run build",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^10.0.0 || ^11.0.0 || ^12.0.0",
+    "@nestjs/core": "^10.0.0 || ^11.0.0 || ^12.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.8.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@ston-fi/api": "^0.35.0",
+    "@ston-fi/sdk": "^3.0.1",
+    "@ton/core": "^0.63.1",
+    "@ton/crypto": "^4.0.2",
+    "@ton/ton": "^16.3.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0",
+    "@nestjs/platform-express": "^12.8.0",
+    "@nestjs/testing": "^12.8.0",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.15.6",
+    "@types/react": "^19.3.4",
+    "eslint": "^10.17.0",
+    "react": "^19.3.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "ston-checkout-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/live-demo.js"
+  },
+  "dependencies": {
+    "@ton/core": "^0.63.1",
+    "pg": "^8.16.0",
+    "ston-checkout": "file:../.."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.15.6",
+    "typescript": "^5.9.3"
+  }
+}
